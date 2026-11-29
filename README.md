@@ -38,6 +38,7 @@ cd yay-store
 **Find apps**
 - Search the official repositories **and** the AUR in one place. Search understands app names and keywords, so "video editor" finds Kdenlive, Shotcut and Pitivi.
 - Browse nine categories, plus *Popular apps* and *Top rated* on the home page.
+- A **TUI** section with about 70 popular terminal programs (htop, btop, yazi, Neovim, lazygit, tmux, ncdu, newsboat, …), each with a short description.
 - Real app icons, names, descriptions and screenshots from your distribution's app catalogue (AppStream).
 - Star ratings from [ODRS](https://odrs.gnome.org), the review service GNOME Software uses. AUR packages show their AUR vote count.
 - Every package gets a fitting icon: the app's own icon when it has one, its launcher's icon, or an icon for its kind (font, driver, command-line tool, library, …).
@@ -86,6 +87,9 @@ Click **Remove** next to an installed app (or on its page) and confirm. The app 
 
 ### Update your system
 Open **Updates** in the sidebar. The badge shows how many updates are waiting. Click **Update all**. Arch updates everything together, which keeps your system consistent; partial updates aren't supported on Arch.
+
+### Find terminal programs
+**TUI** in the sidebar lists well-known programs that run inside a terminal: system monitors, file managers, editors, Git and Docker tools, music players, mail and chat clients, and network tools. Use the filter box to narrow the list. Only programs available in your repositories are shown.
 
 ### See what's installed
 **Installed** lists the packages you installed yourself. Use **Apps / All / AUR** to switch views and the filter box to find something quickly.

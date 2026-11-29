@@ -39,6 +39,89 @@ CATEGORIES = [
     ("System", "applications-system", ("System", "Settings")),
 ]
 
+# Popular terminal (TUI) programs: (package, short description). Only those in
+# the configured repositories are shown. AppStream rarely covers these.
+TUI_APPS = [
+    # System monitors
+    ("htop", "Interactive process viewer"),
+    ("btop", "Resource monitor with graphs for CPU, memory, disks and network"),
+    ("bottom", "Graphical process and system monitor (btm)"),
+    ("glances", "All-in-one system monitor"),
+    ("nvtop", "GPU process monitor for AMD, Intel and NVIDIA"),
+    ("atop", "Advanced system and process monitor with history"),
+    ("zenith", "System monitor with zoomable charts"),
+    ("s-tui", "CPU stress test and temperature monitor"),
+    ("powertop", "Find what is draining your battery"),
+    ("iotop-c", "Show which processes use the disk"),
+    ("nmon", "Performance monitor for CPU, memory, disks and network"),
+    # Files and disks
+    ("yazi", "Fast file manager with image previews"),
+    ("ranger", "File manager with Vim-style keys and previews"),
+    ("nnn", "Tiny, very fast file manager"),
+    ("lf", "Lightweight file manager inspired by ranger"),
+    ("mc", "Midnight Commander, a classic two-panel file manager"),
+    ("vifm", "File manager with Vim keys"),
+    ("broot", "Explore and navigate directory trees"),
+    ("ncdu", "See what is using your disk space"),
+    ("gdu", "Fast disk usage analyser"),
+    ("dua-cli", "Disk usage analyser with interactive cleanup"),
+    # Editors
+    ("neovim", "Modern, extensible Vim-based text editor"),
+    ("vim", "The classic modal text editor"),
+    ("helix", "Modal editor with built-in language support"),
+    ("micro", "Easy editor with familiar shortcuts and mouse support"),
+    ("nano", "Simple, beginner-friendly text editor"),
+    ("kakoune", "Modal editor focused on selections"),
+    ("emacs-nox", "GNU Emacs for the terminal"),
+    # Development
+    ("lazygit", "Simple terminal interface for Git"),
+    ("gitui", "Fast Git interface"),
+    ("tig", "Text-mode browser for Git history"),
+    ("lazydocker", "Manage Docker containers and images"),
+    ("ctop", "Top-like monitor for containers"),
+    ("dive", "Explore the layers of a Docker image"),
+    ("k9s", "Manage Kubernetes clusters"),
+    ("visidata", "Explore and edit tables, CSV and spreadsheets"),
+    # Terminal workspaces
+    ("tmux", "Split one terminal into panes, windows and sessions"),
+    ("zellij", "Terminal workspace with friendly layouts"),
+    ("screen", "Keep terminal sessions running after you disconnect"),
+    # Music and audio
+    ("cmus", "Small, fast music player"),
+    ("ncmpcpp", "Music player client for MPD"),
+    ("termusic", "Music player with album art"),
+    ("cava", "Audio visualiser"),
+    ("pulsemixer", "Volume mixer for PulseAudio and PipeWire"),
+    # Internet, mail and chat
+    ("newsboat", "RSS and Atom feed reader"),
+    ("neomutt", "Powerful email client"),
+    ("aerc", "Modern email client"),
+    ("weechat", "Extensible chat client for IRC and more"),
+    ("irssi", "Classic IRC client"),
+    ("profanity", "XMPP chat client"),
+    ("w3m", "Text web browser that can show images"),
+    ("lynx", "Classic text web browser"),
+    ("elinks", "Text web browser with tabs"),
+    ("amfora", "Browser for the Gemini protocol"),
+    # Network
+    ("bandwhich", "See which programs use your network"),
+    ("nethogs", "Network usage per process"),
+    ("iftop", "Network usage per connection"),
+    ("bmon", "Bandwidth monitor"),
+    ("trippy", "Network diagnostics combining traceroute and ping"),
+    ("gping", "Ping with a live graph"),
+    ("wavemon", "Wi-Fi signal monitor"),
+    ("impala", "Wi-Fi manager for iwd"),
+    # Productivity
+    ("calcurse", "Calendar and to-do list"),
+    ("taskwarrior-tui", "Interface for the Taskwarrior to-do manager"),
+    ("khal", "Calendar that syncs with CalDAV"),
+    # Fun
+    ("cmatrix", "The falling characters from The Matrix"),
+    ("asciiquarium", "An aquarium in your terminal"),
+    ("sl", "A steam locomotive for when you mistype ls"),
+]
+
 APP_DIRS = [
     os.path.join(d, "applications")
     for d in [os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")]
@@ -315,6 +398,18 @@ class Backend(QObject):
         self._icon_cache[key] = icon
         return icon
 
+    def _tui_icon(self, p):
+        """Real app icons only (AppStream, pixmaps, the installed launcher's);
+        otherwise a terminal, since names like "bottom" match unrelated theme icons."""
+        icon = self._icon_for(p)
+        if icon.startswith("file://"):
+            return icon
+        files = self.catalog.files.get(p["name"])
+        if files and files["desktop"]:
+            if icon == self._resolve_icon(be.desktop_icon(files["desktop"], p["name"])):
+                return icon
+        return "utilities-terminal"
+
     def _resolve_icon(self, value):
         """Turn a launcher's Icon= value into a theme icon name or a file URL."""
         if not value:
@@ -452,6 +547,19 @@ class Backend(QObject):
         if not 0 <= index < len(CATEGORIES):
             return []
         return [self._to_qml(p) for p in self.catalog.apps(CATEGORIES[index][2])[:200]]
+
+    @Slot(result="QVariantList")
+    def tuiApps(self):
+        out = []
+        for name, desc in TUI_APPS:
+            if name not in self.catalog.sync:
+                continue
+            p = self.catalog.pkg_from_sync(name)
+            if p.get("fuzzy"):  # a guessed AppStream match: keep our own text
+                p["comp"] = None
+            p["desc"] = desc
+            out.append(self._to_qml(p, isApp=True, icon=self._tui_icon(p)))
+        return out
 
     @Slot(result="QVariantList")
     def installedApps(self):

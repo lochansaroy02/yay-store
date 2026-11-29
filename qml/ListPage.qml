@@ -12,12 +12,14 @@ Kirigami.ScrollablePage {
     property bool loading: false
     property string mode: "apps"
     property bool showAur: false
+    property bool showModes: true
     property bool showTextFilter: false
     property string emptyText: "Nothing here"
     property string emptyIcon: "edit-find"
     property string subtitle: ""
     property bool showInstalledBadge: true
     property string filterText: ""
+    property string filterPlaceholder: "Filter installed apps"
     background: Rectangle { color: m3.surface }
 
     readonly property int appCount: items.filter(a => a.isApp).length
@@ -38,6 +40,7 @@ Kirigami.ScrollablePage {
         contentItem: RowLayout {
             spacing: 12
             M3ButtonGroup {
+                visible: page.showModes
                 model: {
                     const m = [{ key: "apps", label: "Apps " + page.appCount },
                                { key: "all", label: "All " + page.items.length }]
@@ -51,7 +54,7 @@ Kirigami.ScrollablePage {
             M3SearchBar {
                 visible: page.showTextFilter
                 Layout.preferredWidth: Math.min(360, page.width * 0.4)
-                placeholderText: "Filter installed apps"
+                placeholderText: page.filterPlaceholder
                 delay: 120
                 onSearch: text => page.filterText = text
             }

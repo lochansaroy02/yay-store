@@ -49,6 +49,11 @@ Kirigami.ApplicationWindow {
             emptyText: "No installed apps", emptyIcon: "drive-harddisk" })
     }
     function showUpdates() { navigate("updates", "UpdatesPage.qml") }
+    function showTui() {
+        navigate("tui", "ListPage.qml", {
+            title: "TUI", items: backend.tuiApps(), showModes: false, showTextFilter: true, filterPlaceholder: "Filter terminal apps",
+            emptyText: "No terminal apps found", emptyIcon: "utilities-terminal" })
+    }
     function showCategory(i) {
         const cat = backend.categories()[i]
         currentCategory = i
@@ -99,6 +104,7 @@ Kirigami.ApplicationWindow {
             if (!root.currentListPage) return
             if (root.view === "installed") root.currentListPage.items = backend.installedApps()
             else if (root.view === "category") root.currentListPage.items = backend.categoryApps(root.currentCategory)
+            else if (root.view === "tui") root.currentListPage.items = backend.tuiApps()
             else if (root.view === "search") backend.search(root.lastSearch)
         }
         function onOpOutput(text) { opDialog.append(text) }
@@ -159,6 +165,13 @@ Kirigami.ApplicationWindow {
                 badge: root.updatesLoading ? "" : String(root.updates.length)
                 selected: root.view === "updates"
                 onClicked: root.showUpdates()
+            }
+            M3NavItem {
+                Layout.fillWidth: true
+                text: "TUI"
+                iconName: "utilities-terminal-symbolic"
+                selected: root.view === "tui"
+                onClicked: root.showTui()
             }
             Rectangle {
                 Layout.fillWidth: true
