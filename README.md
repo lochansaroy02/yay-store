@@ -144,3 +144,8 @@ Yay Store is a Qt 6 / QML app written in Python (PySide6), using Kirigami and Qt
 | `yay-store.desktop` | App menu entry |
 
 Don't run Yay Store as root. It asks for your password only when needed.
+
+## License
+
+Yay Store is free software, released under the [GNU General Public License v3.0 or later](LICENSE).
+You can use, study, share and change it. If you distribute a modified version, it must stay under the same license.

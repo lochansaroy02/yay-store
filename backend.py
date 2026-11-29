@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 lochansaroy
 """Backend for Yay Store: yay/pacman access, AppStream catalog, ODRS ratings.
 
 This module has no GUI dependencies.

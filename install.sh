@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 lochansaroy
 # Yay Store installer: installs (or updates) Yay Store for the current user.
 #
 #   ./install.sh               install or update from this folder

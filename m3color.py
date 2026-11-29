@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 lochansaroy
 """Material 3 colour scheme from a single seed colour.
 
 Tonal palettes follow the Material model: a palette keeps hue and chroma and

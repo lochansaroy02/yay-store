@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 lochansaroy
 """Yay Store - a KDE (Qt/Kirigami) app store for Arch Linux, powered by yay."""
 
 import os
