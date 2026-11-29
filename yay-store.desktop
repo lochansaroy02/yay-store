@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Yay Store
+GenericName=Package Manager
+Comment=Install, remove and update apps from Arch repos and the AUR
+Exec=yay-store
+Icon=system-software-install
+Terminal=false
+Categories=System;PackageManager;Settings;
+Keywords=yay;aur;pacman;install;software;store;
+StartupWMClass=io.github.yaygui
