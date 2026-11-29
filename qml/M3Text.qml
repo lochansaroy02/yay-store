@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 lochansaroy
 import QtQuick
 
 // Text in a Material 3 type role. Sizes scale from the user's KDE font

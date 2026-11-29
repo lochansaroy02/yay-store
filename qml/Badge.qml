@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 lochansaroy
 import QtQuick
 
 // Small tonal tag for metadata (source repo, installed, out of date).
